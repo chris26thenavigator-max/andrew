@@ -6,7 +6,7 @@ $activeNav = 'home';
 
 $siteImageStmt = $pdo->prepare("SELECT image_path FROM site_images WHERE page_name = 'home' LIMIT 1");
 $siteImageStmt->execute();
-$homeImage = $siteImageStmt->fetchColumn() ?: 'background.jpg';
+$homeImage = $siteImageStmt->fetchColumn() ?: 'rav4.jpg';
 
 // Fetch a few featured / most recent available vehicles for the homepage
 $stmt = $pdo->query("SELECT * FROM vehicles WHERE status = 'Available' ORDER BY created_at DESC LIMIT 3");
@@ -72,7 +72,8 @@ $dropoffQ  = $_GET['dropoff'] ?? '';
         </div>
 
         <div class="hero-visual">
-            <img src="<?= htmlspecialchars(crms_image_url($homeImage)) ?>" alt="Car rental background image">
+            <img src="<?= htmlspecialchars(crms_image_url($homeImage)) ?>" alt="Car rental background image"
+                 onerror="this.onerror=null;this.src='car-placeholder.svg'">
         </div>
     </div>
 </section>
@@ -118,7 +119,8 @@ $dropoffQ  = $_GET['dropoff'] ?? '';
             <?php foreach ($featured as $car): ?>
             <a href="car-details.php?id=<?= $car['id'] ?>" class="car-card">
                 <div class="car-thumb">
-                    <img src="<?= htmlspecialchars(crms_image_url($car['cover_image'])) ?>" alt="<?= htmlspecialchars($car['brand'].' '.$car['model']) ?>">
+                    <img src="<?= htmlspecialchars(crms_image_url($car['cover_image'])) ?>" alt="<?= htmlspecialchars($car['brand'].' '.$car['model']) ?>"
+                         onerror="this.onerror=null;this.src='car-placeholder.svg'">
                 </div>
                 <div class="car-body">
                     <h3><?= htmlspecialchars($car['brand'].' '.$car['model']) ?></h3>

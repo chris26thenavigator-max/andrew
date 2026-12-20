@@ -8,7 +8,7 @@ $activeNav = 'home';
 
 $siteImageStmt = $pdo->prepare("SELECT image_path FROM site_images WHERE page_name = 'login' LIMIT 1");
 $siteImageStmt->execute();
-$loginImage = $siteImageStmt->fetchColumn() ?: 'background.jpg';
+$loginImage = $siteImageStmt->fetchColumn() ?: 'rav4.jpg';
 ?>
 <!DOCTYPE html>
 <html lang="en">

@@ -3,12 +3,6 @@ require_once 'session.php';
 require_once 'db.php';
 $activeNav = 'browse';
 
-$siteImages = [];
-$siteImagesStmt = $pdo->query("SELECT page_name, image_path FROM site_images");
-foreach ($siteImagesStmt->fetchAll() as $imageRow) {
-    $siteImages[$imageRow['page_name']] = $imageRow['image_path'];
-}
-
 $id = (int) ($_GET['id'] ?? 0);
 $stmt = $pdo->prepare("SELECT v.*, u.full_name AS owner_name FROM vehicles v JOIN users u ON u.id = v.owner_id WHERE v.id = :id");
 $stmt->execute(['id' => $id]);
@@ -26,7 +20,7 @@ if (!$gallery) {
     $gallery = [$car['cover_image']];
 }
 
-$carDetailsImage = $siteImages['car_details'] ?? ($gallery[0] ?? 'car-placeholder.jpg');
+$carDetailsImage = $gallery[0] ?? 'car-placeholder.svg';
 ?>
 <!DOCTYPE html>
 <html lang="en">
@@ -47,13 +41,13 @@ $carDetailsImage = $siteImages['car_details'] ?? ($gallery[0] ?? 'car-placeholde
             <div>
                 <div class="gallery-main">
                     <img id="galleryMain" src="<?= htmlspecialchars(crms_image_url($carDetailsImage)) ?>" alt="<?= htmlspecialchars($car['brand'].' '.$car['model']) ?>"
-                         onerror="this.src='https://images.unsplash.com/photo-1549317661-bd32c8ce0db2?q=80&w=1200&auto=format&fit=crop'">
+                         onerror="this.onerror=null;this.src='car-placeholder.svg'">
                 </div>
                 <div class="gallery-thumbs">
                     <?php foreach ($gallery as $i => $img): ?>
-                    <button type="button" data-full="<?= htmlspecialchars($img) ?>" class="<?= $i === 0 ? 'active' : '' ?>">
+                    <button type="button" data-full="<?= htmlspecialchars(crms_image_url($img)) ?>" class="<?= $i === 0 ? 'active' : '' ?>">
                         <img src="<?= htmlspecialchars(crms_image_url($img)) ?>" alt="thumbnail <?= $i+1 ?>"
-                             onerror="this.src='https://images.unsplash.com/photo-1549317661-bd32c8ce0db2?q=80&w=200&auto=format&fit=crop'">
+                             onerror="this.onerror=null;this.src='car-placeholder.svg'">
                     </button>
                     <?php endforeach; ?>
                 </div>

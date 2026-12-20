@@ -28,7 +28,7 @@
             <div>
                 <h4>Contact</h4>
                 <p class="muted">support@crms.co.tz</p>
-                <p class="muted">+255 710 000 000</p>
+                <p class="muted">+255772888567</p>
                 <p class="muted">Dodoma, Tanzania</p>
             </div>
         </div>

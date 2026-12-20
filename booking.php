@@ -70,7 +70,8 @@ $defaultReturn = date('Y-m-d', strtotime('+3 days'));
                         <div class="summary-card">
                             <h3 style="margin-top:0;">Booking Summary</h3>
                             <div class="summary-car">
-                                <img src="<?= htmlspecialchars(crms_image_url($car['cover_image'])) ?>" alt="<?= htmlspecialchars($car['brand'].' '.$car['model']) ?>">
+                                <img src="<?= htmlspecialchars(crms_image_url($car['cover_image'])) ?>" alt="<?= htmlspecialchars($car['brand'].' '.$car['model']) ?>"
+                                     onerror="this.onerror=null;this.src='car-placeholder.svg'">
                                 
                                 <div>
                                     <h4><?= htmlspecialchars($car['brand'].' '.$car['model']) ?></h4>

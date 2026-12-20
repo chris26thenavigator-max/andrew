@@ -656,7 +656,7 @@ if ($role === 'admin') {
                             <tr class="<?= $i >= 4 ? 'extra-row' : '' ?>" style="<?= $i >= 4 ? 'display:none;' : '' ?>">
                                 <td>
                                     <div style="display:flex; align-items:center; gap:10px;">
-                                        <img src="<?= htmlspecialchars(crms_image_url($booking['cover_image'] ?? 'car-placeholder.jpg')) ?>" alt="" onerror="this.src='https://images.unsplash.com/photo-1549317661-bd32c8ce0db2?q=80&w=400&auto=format&fit=crop'" style="width:52px; height:38px; object-fit:cover; border-radius:8px;">
+                                        <img src="<?= htmlspecialchars(crms_image_url($booking['cover_image'] ?? 'car-placeholder.svg')) ?>" alt="" onerror="this.onerror=null;this.src='car-placeholder.svg'" style="width:52px; height:38px; object-fit:cover; border-radius:8px;">
                                         <span><?= htmlspecialchars($booking['brand'].' '.$booking['model']) ?></span>
                                     </div>
                                 </td>

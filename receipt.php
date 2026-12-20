@@ -60,7 +60,8 @@ $paymentStatus = ucfirst($receipt['payment_status'] ?? 'Pending');
 
             <div class="summary-card" style="margin-bottom:20px;">
                 <div class="summary-car">
-                    <img src="<?= htmlspecialchars(crms_image_url($receipt['cover_image'])) ?>" alt="<?= htmlspecialchars($receipt['brand'].' '.$receipt['model']) ?>">
+                    <img src="<?= htmlspecialchars(crms_image_url($receipt['cover_image'])) ?>" alt="<?= htmlspecialchars($receipt['brand'].' '.$receipt['model']) ?>"
+                         onerror="this.onerror=null;this.src='car-placeholder.svg'">
                     <div>
                         <h4 style="margin:0 0 4px;">
                             <?= htmlspecialchars($receipt['brand'].' '.$receipt['model']) ?>

@@ -58,7 +58,7 @@ CREATE TABLE IF NOT EXISTS vehicles (
     vehicle_condition VARCHAR(30) DEFAULT 'Excellent',
     location VARCHAR(100) DEFAULT 'Dodoma',
     description TEXT,
-    cover_image VARCHAR(255) DEFAULT 'car-placeholder.jpg',
+    cover_image VARCHAR(255) DEFAULT 'car-placeholder.svg',
     status VARCHAR(20) NOT NULL DEFAULT 'Available' CHECK (status IN ('Available', 'Booked', 'Maintenance')),
     approval_status VARCHAR(20) NOT NULL DEFAULT 'Pending' CHECK (approval_status IN ('Pending', 'Approved', 'Rejected')),
     created_at TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP

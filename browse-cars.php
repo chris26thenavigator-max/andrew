@@ -138,7 +138,7 @@ $vehicles = $stmt->fetchAll();
                         <a href="car-details.php?id=<?= $car['id'] ?>" style="display:contents;">
                             <div class="car-thumb">
                                 <img src="<?= htmlspecialchars(crms_image_url($car['cover_image'])) ?>" alt="<?= htmlspecialchars($car['brand'].' '.$car['model']) ?>"
-                                     onerror="this.src='https://images.unsplash.com/photo-1549317661-bd32c8ce0db2?q=80&w=800&auto=format&fit=crop'">
+                                     onerror="this.onerror=null;this.src='car-placeholder.svg'">
                             </div>
                             <div class="car-body">
                                 <h3><?= htmlspecialchars($car['brand'].' '.$car['model']) ?></h3>

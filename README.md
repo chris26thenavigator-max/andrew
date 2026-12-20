@@ -89,6 +89,15 @@ Dashboard (dashboard.php) — requires login
 - Passwords are hashed with PHP's `password_hash()` / verified with `password_verify()`.
 - Session-based authentication protects the Dashboard (`require_login()` in `session.php`).
 - The booking cost is **recalculated server-side** in `book_action.php` so it can't be tampered with from the browser.
-- Vehicle images: add your own photos to the project folder named to match `database.sql` (e.g. `rav4.jpg`, `corolla.jpg`, etc.). Uploaded images are also stored in this folder.
+- The six sample vehicles use local, representative model photos (`rav4.jpg`, `corolla.jpg`, `ranger.jpg`, `xtrail.jpg`, `fit.jpg`, and `prado.jpg`). These are stock examples, not photos of the individual rental vehicles, and their model years may differ from the sample listings. Uploaded owner photos are also stored in this folder.
 - To add more images to a car's detail-page gallery, insert rows into `vehicle_images` (`vehicle_id`, `image_path`).
 - The JS files add interactivity on top of a fully working server-rendered site — every page still works even with JavaScript disabled (filters, forms, etc. all have PHP-side handling too).
+
+### Sample vehicle photo credits
+
+- `rav4.jpg`: [2024 Toyota RAV4 Prime XSE Premium](https://commons.wikimedia.org/wiki/File:2024_Toyota_RAV4_Prime_XSE_Premium_in_Silver_Sky_with_Midnight_Black_roof,_front_left.jpg), Mr.choppers, [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/).
+- `corolla.jpg`: [Toyota Corolla Hybrid (E210)](https://commons.wikimedia.org/wiki/File:Toyota_Corolla_Hybrid_(E210)_IMG_4338.jpg), Alexander Migl, [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/).
+- `ranger.jpg`: [Ford Ranger 2.0 EcoBlue 4WD Wildtrak X](https://commons.wikimedia.org/wiki/File:Ford_Ranger_2.0_EcoBlue_4WD_Wildtrak_X_(IV)_%E2%80%93_f_12102024.jpg), © M 93, [CC BY-SA 3.0 DE](https://creativecommons.org/licenses/by-sa/3.0/de/deed.en).
+- `xtrail.jpg`: [2023 Nissan X-Trail Ti](https://commons.wikimedia.org/wiki/File:2023_Nissan_X-Trail_Ti_front.jpg), LuvsMG481, [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/).
+- `fit.jpg`: [Honda Jazz Hybrid Executive (IV)](https://commons.wikimedia.org/wiki/File:Honda_Jazz_Hybrid_Executive_(IV)_%E2%80%93_f_18102020.jpg), © M 93, [CC BY-SA 3.0 DE](https://creativecommons.org/licenses/by-sa/3.0/de/deed.en).
+- `prado.jpg`: [2024 Toyota Land Cruiser 250 VX](https://commons.wikimedia.org/wiki/File:2024_Toyota_Land_Cruiser_250_VX_in_Platinum_White_Pearl_Mica,_front_left.jpg), Mr.choppers, [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/).

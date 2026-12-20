@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="800" height="480" viewBox="0 0 800 480">
+  <rect width="800" height="480" fill="#eef2f7"/>
+  <path d="M190 285l34-95c8-22 28-36 51-36h250c23 0 43 14 51 36l34 95v73H190z" fill="#d2dae6" stroke="#8995a7" stroke-width="12" stroke-linejoin="round"/>
+  <path d="M257 191l-27 79h340l-27-79c-5-14-18-23-33-23H290c-15 0-28 9-33 23z" fill="#eef2f7" stroke="#8995a7" stroke-width="10" stroke-linejoin="round"/>
+  <circle cx="280" cy="359" r="36" fill="#596579"/>
+  <circle cx="520" cy="359" r="36" fill="#596579"/>
+  <text x="400" y="440" fill="#596579" font-family="Arial, sans-serif" font-size="24" text-anchor="middle">Vehicle photo unavailable</text>
+</svg>

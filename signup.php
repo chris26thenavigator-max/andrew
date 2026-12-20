@@ -10,7 +10,7 @@ $activeNav = 'home';
 
 $siteImageStmt = $pdo->prepare("SELECT image_path FROM site_images WHERE page_name = 'signup' LIMIT 1");
 $siteImageStmt->execute();
-$signupImage = $siteImageStmt->fetchColumn() ?: 'background.jpg';
+$signupImage = $siteImageStmt->fetchColumn() ?: 'rav4.jpg';
 ?>
 <!DOCTYPE html>
 <html lang="en">

@@ -313,7 +313,7 @@ try {
         exit;
     }
 
-    $coverImage = 'car-placeholder.jpg';
+    $coverImage = 'car-placeholder.svg';
 
     if ($action === 'update') {
         $vehicleId = (int) ($_POST['vehicle_id'] ?? 0);
@@ -334,7 +334,7 @@ try {
             exit;
         }
 
-        $coverImage = $existingVehicle['cover_image'] ?: 'car-placeholder.jpg';
+        $coverImage = $existingVehicle['cover_image'] ?: 'car-placeholder.svg';
     }
 
     if (isset($_FILES['cover_image']) && is_array($_FILES['cover_image'])) {
