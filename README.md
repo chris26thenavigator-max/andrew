@@ -37,7 +37,7 @@ This app can use MySQL locally or PostgreSQL on Render. Deploy it as a Docker We
 2. Select Docker as the runtime/build environment. Do not use a Node runtime or the `php -S` start command.
 3. Create a PostgreSQL database in Render and use its **Internal** connection details for the web service.
 4. Set `DB_DRIVER=pgsql` and `DATABASE_URL` in the web service's Environment settings using the database's internal URL. Alternatively, set `DB_HOST`, `DB_PORT`, `DB_NAME`, `DB_USER`, and `DB_PASS` individually. Set `DB_SSLMODE=require` only when your database provider requires SSL.
-5. Run `database.postgres.sql` against the new database before opening the site. It creates the tables and demo accounts/vehicles.
+5. On the first request, if the PostgreSQL database has no `users` table, `db.php` initializes it from `database.postgres.sql`, including the demo accounts and vehicles.
 6. If using SMTP, configure `CRMS_SMTP_USERNAME` and `CRMS_SMTP_PASSWORD` as environment variables. Do not store mail or database credentials in source files.
 
 For local MySQL, continue importing `database.sql`; for Render PostgreSQL, use `database.postgres.sql`. Keep the credentials and SQL schema for each database separate.

@@ -104,6 +104,23 @@ try {
             }
         }
     } else {
+        $usersTableExists = $pdo->query("SELECT 1 FROM information_schema.tables WHERE table_schema = current_schema() AND table_name = 'users'")->fetchColumn();
+        if (!$usersTableExists) {
+            $postgresSchemaPath = __DIR__ . '/database.postgres.sql';
+            if (!is_readable($postgresSchemaPath)) {
+                die('Database connection failed: PostgreSQL schema file is missing or unreadable.');
+            }
+
+            $postgresSchema = file_get_contents($postgresSchemaPath);
+            if ($postgresSchema === false) {
+                die('Database connection failed: unable to read PostgreSQL schema.');
+            }
+
+            $pdo->beginTransaction();
+            $pdo->exec($postgresSchema);
+            $pdo->commit();
+        }
+
         $userTableCheck = $pdo->query("SELECT 1 FROM information_schema.columns WHERE table_schema = current_schema() AND table_name = 'users' AND column_name = 'is_active'")->fetchColumn();
         if (!$userTableCheck) {
             $pdo->exec('ALTER TABLE users ADD COLUMN is_active SMALLINT NOT NULL DEFAULT 1');
