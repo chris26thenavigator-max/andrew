@@ -36,7 +36,7 @@ $loginImage = $siteImageStmt->fetchColumn() ?: 'rav4.jpg';
                     <label for="identifier">Username or Email</label>
                     <div class="input-icon">
                         <svg width="16" height="16" viewBox="0 0 24 24" fill="none"><circle cx="12" cy="8" r="3.2" stroke="currentColor" stroke-width="1.6"/><path d="M5 20c1-3.5 4-5.5 7-5.5s6 2 7 5.5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
-                        <input type="text" id="identifier" name="identifier" placeholder="Enter your username or email" required title="Enter a username with letters and numbers, or a valid email address">
+                        <input type="text" id="identifier" name="identifier" placeholder="Enter your username or email" required title="Enter a username using letters and numbers, or a valid email address">
                     </div>
                 </div>
                 <div class="field-group">
@@ -81,10 +81,10 @@ document.getElementById('loginForm').addEventListener('submit', function(e){
     }
 
     const isEmail = identifier.value.includes('@');
-    if (!isEmail && !/^(?=.*[A-Za-z])(?=.*\d)[A-Za-z0-9]+$/.test(identifier.value)) {
+    if (!isEmail && !/^[A-Za-z0-9]+$/.test(identifier.value)) {
         e.preventDefault();
         identifier.focus();
-        showToast('Username must contain at least one letter and one number.');
+        showToast('Username may contain letters and numbers only.');
         return;
     }
 

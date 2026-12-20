@@ -16,8 +16,8 @@ if ($identifier === '' || $password === '') {
     exit;
 }
 
-if (!filter_var($identifier, FILTER_VALIDATE_EMAIL) && !preg_match('/^(?=.*[A-Za-z])(?=.*[0-9])[A-Za-z0-9]+$/', $identifier)) {
-    flash_set('error', 'Username must contain at least one letter and one number, using letters and numbers only.');
+if (!filter_var($identifier, FILTER_VALIDATE_EMAIL) && !preg_match('/^[A-Za-z0-9]+$/', $identifier)) {
+    flash_set('error', 'Username may contain letters and numbers only.');
     header('Location: login.php');
     exit;
 }
