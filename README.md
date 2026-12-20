@@ -26,8 +26,20 @@ There are no nested application folders: keep the complete project contents toge
    ```
    mysql -u root -p < database.sql
    ```
-4. **Check your DB credentials** in `db.php` — update `DB_USER` / `DB_PASS` if your MySQL setup needs them (defaults to `root` with no password, XAMPP's default).
+4. For local XAMPP, the database defaults in `db.php` use `root` with no password. For deployment, configure `DB_HOST`, `DB_PORT`, `DB_NAME`, `DB_USER`, and `DB_PASS` as environment variables.
 5. Visit `http://localhost/crms/index.php` in your browser.
+
+## Deploying to Render
+
+This app uses PHP and MySQL. Deploy it as a Docker Web Service using the included `Dockerfile`; the container installs PHP 8.2 and PDO MySQL and listens on Render's `PORT`.
+
+1. Make sure the project source available to Render includes `Dockerfile` and `docker-entrypoint.sh`.
+2. Select Docker as the runtime/build environment. Do not use a Node runtime or the `php -S` start command.
+3. Configure `DB_HOST`, `DB_PORT`, `DB_NAME`, `DB_USER`, and `DB_PASS` using the connection details from an external MySQL-compatible database provider.
+4. Import `database.sql` into that database before opening the site.
+5. If using SMTP, configure `CRMS_SMTP_USERNAME` and `CRMS_SMTP_PASSWORD` as environment variables. Do not store mail or database credentials in source files.
+
+Render's managed database offering is PostgreSQL; this app currently expects MySQL, so a PostgreSQL connection will not work without adapting the application and schema.
 
 ## Demo Login
 

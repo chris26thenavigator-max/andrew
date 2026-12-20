@@ -1,15 +1,20 @@
 <?php
 /**
  * CRMS - Database Connection
- * Uses PDO with the local XAMPP MySQL server.
+ * Uses PDO with MySQL credentials from environment variables, with XAMPP defaults.
  */
 require_once __DIR__ . '/helpers.php';
 
-define('DB_HOST', '127.0.0.1');
-define('DB_PORT', 3306);
-define('DB_NAME', 'crms_db');
-define('DB_USER', 'root');
-define('DB_PASS', '');
+$dbEnv = static function (string $name, string $default): string {
+    $value = getenv($name);
+    return $value === false || $value === '' ? $default : $value;
+};
+
+define('DB_HOST', $dbEnv('DB_HOST', '127.0.0.1'));
+define('DB_PORT', (int) $dbEnv('DB_PORT', '3306'));
+define('DB_NAME', $dbEnv('DB_NAME', 'crms_db'));
+define('DB_USER', $dbEnv('DB_USER', 'root'));
+define('DB_PASS', $dbEnv('DB_PASS', ''));
 
 try {   
     $pdo = new PDO(

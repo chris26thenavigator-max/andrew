@@ -4,7 +4,7 @@ function crms_mail_config(): array {
     $host = getenv('CRMS_SMTP_HOST') ?: 'smtp.gmail.com';
     $port = (int) (getenv('CRMS_SMTP_PORT') ?: 587);
     $username = getenv('CRMS_SMTP_USERNAME') ?: 'chris26thenavigator@gmail.com';
-    $password = getenv('CRMS_SMTP_PASSWORD') ?: 'itep qwuo rwxd avct';
+    $password = getenv('CRMS_SMTP_PASSWORD') ?: '';
     $fromEmail = getenv('CRMS_SMTP_FROM_EMAIL') ?: $username;
     $fromName = getenv('CRMS_SMTP_FROM_NAME') ?: 'CRMS';
     $encryption = strtolower((string) (getenv('CRMS_SMTP_ENCRYPTION') ?: 'tls'));
