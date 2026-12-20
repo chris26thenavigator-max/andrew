@@ -8,14 +8,14 @@ $role = strtolower($user['role'] ?? 'owner');
 $success = flash_get('success');
 
 // Release vehicles whose confirmed rental period has ended.
-$pdo->exec("UPDATE vehicles v
-        SET v.status = 'Available'
-        WHERE v.status = 'Booked'
+$pdo->exec("UPDATE vehicles
+        SET status = 'Available'
+        WHERE status = 'Booked'
             AND NOT EXISTS (
                     SELECT 1 FROM bookings b
-                    WHERE b.vehicle_id = v.id
+                    WHERE b.vehicle_id = vehicles.id
                         AND b.status = 'Confirmed'
-                        AND b.return_date >= CURDATE()
+                        AND b.return_date >= CURRENT_DATE
             )");
 
  $siteImages = [];
@@ -103,10 +103,18 @@ if ($role === 'admin') {
                                    ORDER BY b.created_at DESC LIMIT 10");
     $adminBookings = $adminBookings->fetchAll();
 
-    $todayBookings = (int) $pdo->query("SELECT COUNT(*) FROM bookings WHERE DATE(created_at) = CURDATE()")->fetchColumn();
+    $todayBookings = (int) $pdo->query("SELECT COUNT(*) FROM bookings WHERE CAST(created_at AS DATE) = CURRENT_DATE")->fetchColumn();
     $activeRentals = (int) $pdo->query("SELECT COUNT(*) FROM bookings WHERE status = 'Confirmed'")->fetchColumn();
-    $newUserSignups = (int) $pdo->query("SELECT COUNT(*) FROM users WHERE DATE(created_at) = CURDATE() ")->fetchColumn();
-    $monthlyRevenue = (float) $pdo->query("SELECT COALESCE(SUM(amount),0) FROM payments WHERE status = 'Received' AND MONTH(created_at) = MONTH(CURRENT_DATE())")->fetchColumn();
+    $newUserSignups = (int) $pdo->query("SELECT COUNT(*) FROM users WHERE CAST(created_at AS DATE) = CURRENT_DATE")->fetchColumn();
+    $monthStart = date('Y-m-01');
+    $nextMonthStart = date('Y-m-01', strtotime('first day of next month'));
+    $monthlyRevenueStmt = $pdo->prepare("SELECT COALESCE(SUM(amount),0) FROM payments
+        WHERE status = 'Received' AND created_at >= :month_start AND created_at < :next_month_start");
+    $monthlyRevenueStmt->execute([
+        'month_start' => $monthStart,
+        'next_month_start' => $nextMonthStart,
+    ]);
+    $monthlyRevenue = (float) $monthlyRevenueStmt->fetchColumn();
 
     $quickAlerts = [
         $pendingOwnerApprovals > 0 ? $pendingOwnerApprovals . ' car owner registration(s) require approval' : 'No new owner registration approvals pending',

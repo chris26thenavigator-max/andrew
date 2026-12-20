@@ -74,8 +74,12 @@ if ($check->fetch()) {
 $hash = password_hash($password, PASSWORD_DEFAULT);
 $pendingApproval = ($role === 'owner') ? 0 : 1;
 
-$stmt = $pdo->prepare("INSERT INTO users (full_name, phone, email, username, password_hash, payment_account, role, is_active)
-                        VALUES (:full_name, :phone, :email, :username, :hash, :payment_account, :role, :is_active)");
+$insertUserSql = "INSERT INTO users (full_name, phone, email, username, password_hash, payment_account, role, is_active)
+    VALUES (:full_name, :phone, :email, :username, :hash, :payment_account, :role, :is_active)";
+if (DB_DRIVER === 'pgsql') {
+    $insertUserSql .= ' RETURNING id';
+}
+$stmt = $pdo->prepare($insertUserSql);
 $stmt->execute([
     'full_name'       => $full_name,
     'phone'           => $phone,
@@ -87,7 +91,9 @@ $stmt->execute([
     'is_active'       => $pendingApproval,
 ]);
 
-$userId = $pdo->lastInsertId();
+$userId = DB_DRIVER === 'pgsql'
+    ? (int) $stmt->fetchColumn()
+    : $pdo->lastInsertId();
 unset($_SESSION['old_signup']);
 
 if ($role === 'owner') {

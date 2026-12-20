@@ -176,9 +176,9 @@ try {
             exit;
         }
 
-        $stmt = $pdo->prepare("DELETE vh FROM vehicle_service_history vh
-            JOIN vehicles v ON v.id = vh.vehicle_id
-            WHERE vh.id = :record_id AND v.owner_id = :owner_id");
+        $stmt = $pdo->prepare("DELETE FROM vehicle_service_history
+            WHERE id = :record_id
+                AND vehicle_id IN (SELECT id FROM vehicles WHERE owner_id = :owner_id)");
         $stmt->execute(['record_id' => $recordId, 'owner_id' => $ownerId]);
 
         flash_set('success', 'Service record deleted successfully.');
@@ -401,7 +401,7 @@ try {
         exit;
     }
 
-    $stmt = $pdo->prepare("INSERT INTO vehicles (
+    $insertVehicleSql = "INSERT INTO vehicles (
         owner_id,
         brand,
         model,
@@ -433,7 +433,11 @@ try {
         :description,
         :cover_image,
         :status
-    )");
+    )";
+    if (DB_DRIVER === 'pgsql') {
+        $insertVehicleSql .= ' RETURNING id';
+    }
+    $stmt = $pdo->prepare($insertVehicleSql);
 
     $stmt->execute([
         'owner_id' => $ownerId,
@@ -453,7 +457,9 @@ try {
         'status' => $status,
     ]);
 
-    $vehicleId = (int) $pdo->lastInsertId();
+    $vehicleId = DB_DRIVER === 'pgsql'
+        ? (int) $stmt->fetchColumn()
+        : (int) $pdo->lastInsertId();
 
     if ($galleryImages !== []) {
         $galleryStmt = $pdo->prepare("INSERT INTO vehicle_images (vehicle_id, image_path) VALUES (:vehicle_id, :image_path)");

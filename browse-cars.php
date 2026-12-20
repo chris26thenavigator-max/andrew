@@ -4,14 +4,14 @@ require_once 'db.php';
 $activeNav = 'browse';
 
 // Release vehicles whose confirmed rental period has ended.
-$pdo->exec("UPDATE vehicles v
-        SET v.status = 'Available'
-        WHERE v.status = 'Booked'
+$pdo->exec("UPDATE vehicles
+        SET status = 'Available'
+        WHERE status = 'Booked'
             AND NOT EXISTS (
                     SELECT 1 FROM bookings b
-                    WHERE b.vehicle_id = v.id
+                    WHERE b.vehicle_id = vehicles.id
                         AND b.status = 'Confirmed'
-                        AND b.return_date >= CURDATE()
+                        AND b.return_date >= CURRENT_DATE
             )");
 
 // --- Server-side filtering (also works with JS disabled) ---
@@ -27,7 +27,7 @@ $sql = "SELECT * FROM vehicles WHERE 1=1";
 $params = [];
 
 if ($location !== '') {
-    $sql .= " AND (location LIKE :location OR brand LIKE :vehicle_brand OR model LIKE :vehicle_model)";
+    $sql .= " AND (LOWER(location) LIKE LOWER(:location) OR LOWER(brand) LIKE LOWER(:vehicle_brand) OR LOWER(model) LIKE LOWER(:vehicle_model))";
     $params['location'] = "%$location%";
     $params['vehicle_brand'] = "%$location%";
     $params['vehicle_model'] = "%$location%";

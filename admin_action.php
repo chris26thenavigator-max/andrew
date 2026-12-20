@@ -62,9 +62,11 @@ try {
             throw new RuntimeException('Invalid vehicle approval request.');
         }
 
-        $stmt = $pdo->prepare("UPDATE vehicles SET approval_status = :approval_status, status = CASE WHEN :approval_status = 'Approved' THEN 'Available' ELSE 'Maintenance' END WHERE id = :id");
+        $vehicleStatus = $status === 'Approved' ? 'Available' : 'Maintenance';
+        $stmt = $pdo->prepare("UPDATE vehicles SET approval_status = :approval_status, status = :status WHERE id = :id");
         $stmt->execute([
             'approval_status' => $status,
+            'status' => $vehicleStatus,
             'id' => $vehicleId,
         ]);
 
@@ -81,8 +83,12 @@ try {
             throw new RuntimeException('Please provide all platform settings.');
         }
 
-        $stmt = $pdo->prepare("INSERT INTO site_settings (setting_key, setting_value) VALUES (:key, :value)
-            ON DUPLICATE KEY UPDATE setting_value = VALUES(setting_value)");
+        $upsertSettingsSql = DB_DRIVER === 'pgsql'
+            ? "INSERT INTO site_settings (setting_key, setting_value) VALUES (:key, :value)
+                ON CONFLICT (setting_key) DO UPDATE SET setting_value = EXCLUDED.setting_value"
+            : "INSERT INTO site_settings (setting_key, setting_value) VALUES (:key, :value)
+                ON DUPLICATE KEY UPDATE setting_value = VALUES(setting_value)";
+        $stmt = $pdo->prepare($upsertSettingsSql);
 
         $stmt->execute(['key' => 'commission_rate', 'value' => $commissionRate]);
         $stmt->execute(['key' => 'cancellation_policy', 'value' => $cancellationPolicy]);
@@ -133,8 +139,12 @@ try {
 
         $imagePath = $fileName;
 
-        $stmt = $pdo->prepare("INSERT INTO site_images (page_name, image_path) VALUES (:page_name, :image_path)
-            ON DUPLICATE KEY UPDATE image_path = VALUES(image_path)");
+        $upsertImageSql = DB_DRIVER === 'pgsql'
+            ? "INSERT INTO site_images (page_name, image_path) VALUES (:page_name, :image_path)
+                ON CONFLICT (page_name) DO UPDATE SET image_path = EXCLUDED.image_path"
+            : "INSERT INTO site_images (page_name, image_path) VALUES (:page_name, :image_path)
+                ON DUPLICATE KEY UPDATE image_path = VALUES(image_path)";
+        $stmt = $pdo->prepare($upsertImageSql);
         $stmt->execute([
             'page_name' => $pageName,
             'image_path' => $imagePath,

@@ -48,9 +48,13 @@ $total = $days * $car['price_per_day'];
 try {
     $pdo->beginTransaction();
 
-    $insert = $pdo->prepare("INSERT INTO bookings
+    $insertBookingSql = "INSERT INTO bookings
         (vehicle_id, full_name, residential_address, phone_number, nida_number, pickup_date, return_date, rental_days, total_cost, status)
-        VALUES (:vehicle_id, :full_name, :address, :phone, :nida, :pickup, :return, :days, :total, 'Confirmed')");
+        VALUES (:vehicle_id, :full_name, :address, :phone, :nida, :pickup, :return, :days, :total, 'Confirmed')";
+    if (DB_DRIVER === 'pgsql') {
+        $insertBookingSql .= ' RETURNING id';
+    }
+    $insert = $pdo->prepare($insertBookingSql);
     $insert->execute([
         'vehicle_id' => $vehicle_id,
         'full_name'  => $full_name,
@@ -62,7 +66,9 @@ try {
         'days'       => $days,
         'total'      => $total,
     ]);
-    $bookingId = $pdo->lastInsertId();
+    $bookingId = DB_DRIVER === 'pgsql'
+        ? (int) $insert->fetchColumn()
+        : $pdo->lastInsertId();
 
     $payment = $pdo->prepare("INSERT INTO payments (booking_id, amount, method, status)
                                VALUES (:booking_id, :amount, :method, 'Received')");
