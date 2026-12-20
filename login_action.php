@@ -22,12 +22,6 @@ if (!filter_var($identifier, FILTER_VALIDATE_EMAIL) && !preg_match('/^[A-Za-z0-9
     exit;
 }
 
-if (strlen($password) < 6 || !preg_match('/[A-Za-z]/', $password) || !preg_match('/[0-9]/', $password)) {
-    flash_set('error', 'Password must be at least 6 characters long and contain a letter and a number.');
-    header('Location: login.php');
-    exit;
-}
-
 $stmt = $pdo->prepare("SELECT * FROM users WHERE username = ? OR email = ? LIMIT 1");
 $stmt->execute([$identifier, $identifier]);
 $user = $stmt->fetch();

@@ -43,7 +43,7 @@ $loginImage = $siteImageStmt->fetchColumn() ?: 'rav4.jpg';
                     <label for="password">Password</label>
                     <div class="input-icon">
                         <svg width="16" height="16" viewBox="0 0 24 24" fill="none"><rect x="5" y="10" width="14" height="9" rx="2" stroke="currentColor" stroke-width="1.6"/><path d="M8 10V7a4 4 0 0 1 8 0v3" stroke="currentColor" stroke-width="1.6"/></svg>
-                        <input type="password" id="password" name="password" placeholder="Enter your password" required minlength="6" pattern="(?=.*[A-Za-z])(?=.*[0-9]).{6,}" title="Password must be at least 6 characters and contain a letter and a number">
+                        <input type="password" id="password" name="password" placeholder="Enter your password" required title="Enter your password">
                         <button type="button" class="toggle-visibility" data-toggle-password="password" aria-label="Show password" title="Show password" style="background:#0b0f1a;border:1px solid rgba(255,255,255,0.15);color:#ffffff;border-radius:999px;display:inline-flex;align-items:center;justify-content:center;width:32px;height:32px;padding:0;position:absolute;right:10px;top:50%;transform:translateY(-50%);box-shadow:0 6px 14px rgba(0,0,0,0.2);cursor:pointer;">
                             <svg width="16" height="16" viewBox="0 0 24 24" fill="none"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7-10-7-10-7z" stroke="currentColor" stroke-width="1.7"/><circle cx="12" cy="12" r="2.8" stroke="currentColor" stroke-width="1.7"/></svg>
                         </button>
@@ -72,8 +72,6 @@ $loginImage = $siteImageStmt->fetchColumn() ?: 'rav4.jpg';
 <script>
 document.getElementById('loginForm').addEventListener('submit', function(e){
     const identifier = document.getElementById('identifier');
-    const password = document.getElementById('password');
-
     if (!validateRequiredFields(this)) {
         e.preventDefault();
         showToast('Please fill in all required fields');
@@ -88,11 +86,6 @@ document.getElementById('loginForm').addEventListener('submit', function(e){
         return;
     }
 
-    if (!/^(?=.*[A-Za-z])(?=.*\d).{6,}$/.test(password.value)) {
-        e.preventDefault();
-        password.focus();
-        showToast('Password must be at least 6 characters and contain a letter and a number.');
-    }
 });
 </script>
 </body>
